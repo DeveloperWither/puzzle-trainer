@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle Trainer</title>
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1f26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Chess puzzles: rated, brilliant moves, checkmates, hanging pieces, and puzzles from your own games.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3d8df"/></linearGradient>
+    <linearGradient id="gb" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#555b66"/><stop offset=".55" stop-color="#23272e"/><stop offset="1" stop-color="#0d0f12"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand"><img class="logo" src="icons/icon-192.png" alt=""> <span data-i18n="brand">Puzzle Trainer</span></div>
+  <nav class="tabs" id="tabs">
+    <span class="tab-ind" id="tabInd"></span>
+    <button data-tab="rated" class="on" data-i18n="tab.rated">Rated</button>
+    <button data-tab="practice" data-i18n="tab.practice">Practice</button>
+    <button data-tab="games" data-i18n="tab.games">My Games</button>
+    <button data-tab="stats" data-i18n="tab.stats">Stats</button>
+  </nav>
+  <div class="me">
+    <div class="goal" id="goal" title="Daily goal">
+      <svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="goalRing" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg>
+      <div class="gt"><span data-i18n="hdr.today">Today</span><b id="goalTxt">0/10</b></div>
+    </div>
+    <div class="chip" id="ratingChip"><span class="lbl" data-i18n="hdr.rating">Rating</span><b id="hdrRating">800</b></div>
+    <div class="chip" id="streakChip"><span class="lbl" data-i18n="hdr.streak">Streak</span><b id="hdrStreak">0</b></div>
+    <button class="langbtn" id="langBtn" title="Language / اللغة">🌐 <span data-i18n="lang">العربية</span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PRACTICE PICKER ============ -->
+  <section id="pickView" class="view hidden">
+    <h1 data-i18n="practice.title">Practice</h1>
+    <p class="sub" data-i18n="practice.sub"></p>
+    <h2 data-i18n="practice.level"></h2>
+    <div class="seg" id="diffSeg"></div>
+    <h2 data-i18n="practice.topic"></h2>
+    <div class="cards" id="catCards"></div>
+  </section>
+
+  <!-- ============ MY GAMES ============ -->
+  <section id="gamesView" class="view hidden">
+    <h1 data-i18n="g.title">My Games</h1>
+    <p class="sub" data-i18n="g.sub"></p>
+
+    <div class="gform" id="gForm">
+      <div class="seg small" id="gSite">
+        <button data-site="chesscom" class="on">Chess.com</button>
+        <button data-site="lichess">Lichess</button>
+      </div>
+      <div class="ginput">
+        <input id="gUser" data-i18n-ph="g.user" autocomplete="off" spellcheck="false">
+        <button class="btn primary" id="gGo" data-i18n="g.go">Analyze my games</button>
+      </div>
+    </div>
+
+    <div id="gPanel" class="hidden">
+      <div class="panel gstat">
+        <div class="gtop">
+          <div id="gWho" class="gwho"></div>
+          <div class="gbtns">
+            <button class="btn ghost small0" id="gPause"></button>
+            <button class="btn ghost small0" id="gChange" data-i18n="g.change"></button>
+          </div>
+        </div>
+        <div id="gStatus" class="gstatus"></div>
+        <div class="bar"><div id="gBar"></div></div>
+        <div id="gBg" class="gbg" data-i18n="g.bg"></div>
+      </div>
+
+      <div class="kpis" id="gKpis"></div>
+
+      <div class="panel">
+        <div class="filters" id="gFilters"></div>
+        <button class="btn primary big wide" id="gTrain" data-i18n="g.train"></button>
+        <div class="note" id="gTrainNote"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h" data-i18n="g.list"></div>
+        <div id="gList" class="glist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section id="statsView" class="view hidden">
+    <h1 data-i18n="stats.title">Your stats</h1>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel">
+      <div class="panel-h" data-i18n="stats.graph"></div>
+      <div id="graph" class="graph"></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-h" data-i18n="stats.topics"></div>
+        <div id="topicBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h" data-i18n="stats.recent"></div>
+        <div id="recent" class="recent"></div>
+      </div>
+    </div>
+    <button class="btn ghost small" id="resetBtn" data-i18n="stats.reset"></button>
+  </section>
+
+  <!-- ============ PUZZLE ============ -->
+  <section id="playView" class="view">
+    <div class="play">
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+        <div class="fx" id="fx"></div>
+      </div>
+
+      <aside class="side">
+        <div class="mode" id="modeLine"></div>
+        <div class="turn" id="turnBox">
+          <div class="dot" id="turnDot"></div>
+          <div>
+            <div class="turn-t" id="turnTitle"></div>
+            <div class="turn-s" id="turnSub"></div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="row"><span id="lblA" data-i18n="info.topic"></span><b id="infoTopic">—</b></div>
+          <div class="row"><span id="lblB" data-i18n="info.rating"></span><b id="infoRating">?</b></div>
+          <div class="row" id="progRow"><span data-i18n="info.progress"></span><b id="infoProg">—</b></div>
+        </div>
+        <div class="bar" id="progBarWrap"><div id="progBar"></div></div>
+        <div class="tipbox hidden" id="tipBox"><b data-i18n="tip.h"></b><span id="tipTxt"></span></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="actions">
+          <button class="btn ghost" id="hintBtn" data-i18n="play.hint"></button>
+          <button class="btn ghost" id="solBtn" data-i18n="play.sol"></button>
+        </div>
+        <button class="btn primary big" id="nextBtn"></button>
+        <button class="btn ghost hidden" id="backBtn" data-i18n="play.back"></button>
+        <div class="tip" data-i18n="play.tip"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="promo hidden" id="promo"></div>
+<div class="toasts" id="toasts"></div>
+<canvas id="confetti"></canvas>
+
+<script src="chess.min.js"></script>
+<script src="pieces.js"></script>
+<script src="puzzles.js"></script>
+<script src="i18n.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="games.js"></script>
+<script>if (!LOCAL && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

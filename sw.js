@@ -1,5 +1,5 @@
 // Offline cache: app files are served cache-first, refreshed in the background.
-const CACHE = 'puzzle-trainer-v3';
+const CACHE = 'puzzle-trainer-v4';
 const FILES = ['./', './index.html', './style.css', './app.js', './games.js', './engine.js', './i18n.js', './pieces.js',
   './puzzles.js', './chess.min.js', './engine/stockfish.wasm.js', './engine/stockfish.wasm', './stockfish.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-32.png'];

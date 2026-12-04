@@ -313,5 +313,7 @@ $('gTrain').onclick = () => startMine();
 gLoad().then(() => {
   if (curTab === 'games') renderGames();
   if (curTab === 'practice') renderPicker();
-  if (G.user) setTimeout(() => startSync(G.site, G.user), 800);
+  if (G.user && navigator.onLine) setTimeout(() => startSync(G.site, G.user), 800);
 });
+// offline: puzzles still work; pick up new games when the connection comes back
+addEventListener('online', () => { if (G.user && A.state !== 'analyzing' && A.state !== 'fetching') startSync(G.site, G.user); });

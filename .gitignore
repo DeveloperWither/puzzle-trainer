@@ -1,0 +1,6 @@
+data/
+build/*.zst
+build/puzzles_out.js
+build/puzzles.json
+build/brilliant.json
+__pycache__/
